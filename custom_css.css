@@ -1,0 +1,364 @@
+p {
+	font-family: Arial;
+  font-size: 15px;
+}
+a {
+	font-family: Arial;
+  font-size: 15px;
+}
+/* h */
+
+h5 {
+  color: #5f554b !important;
+  font-family: BureauveritasExtBd !important;
+  font-size: 20px !important;
+}
+h3.widget-title {
+  color: #5f554b !important;
+  font-family: BureauveritasExtBd !important;
+  font-size: 20px !important;
+}
+h4 {
+  color: #5f554b !important;
+  font-family: BureauveritasExtBd !important;
+  font-size: 22px !important;
+	text-transform: uppercase;
+}
+h4 > a {
+  font-family: BureauveritasExtBd !important;
+  font-size: 22px !important;
+	text-transform: uppercase;
+}
+h2 {
+  font-family: BureauveritasExtBd !important;
+  font-size: 58px !important;
+}
+article > h2 {
+	font-size: 20px !important;	
+}
+h4.n2-ss-item-content {
+	color: #ffffff !important;	
+}
+
+
+/* header */
+header.entry-header >        h1.page-title {
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+
+/* body */
+body.home > div#main-container > main >div.hero-section {
+  display: none;
+	
+}
+
+/* h2 */
+h2.page-title {
+ text-transform: uppercase;  
+ font-size: 50px;
+}
+
+/* article */
+article.entry-card {
+  padding: 70px;
+}
+
+/* span */
+span.site-title > a {
+  font-size: 20px;
+  font-family: BureauveritasExtBd !important;
+  color: #00049e;
+}
+span.dropcap {
+  align-self: center;	
+  background: #82CA9C !important;
+}
+div.dropcap-element > div.span6 > span.dropcap {
+	margin-right: 0px;
+}
+
+/* p */
+ p.site-description {
+  font-size: 10px;
+  text-transform: uppercase;
+}
+p.site-description:after {
+  content: 'Pôle d’expertise en ACV et Éco-conception';
+  display: grid;
+}
+
+/* div */
+div.grey-box {
+  background: #fafafa;
+  margin-bottom: 0px;	
+}
+div.ct-panel-inner {
+	background-color: #bebebe !important;
+}
+div[data-row="bottom"] > div.ct-container {
+	margin: 0px;
+	width:100% !important;
+	max-width: 100% !important;
+}
+div.n2_clear {
+  margin-top: -40px;
+}
+div.row-array {
+	margin-bottom: 0px;
+}
+div.mini-post-meta > time {
+  color: #82CA9C;
+  font-size: 16px;
+}
+div.ct-container-full {
+ padding-top: 0px !important;
+}
+div.entry-content {
+  padding-top: 40px;
+}
+div.tmm_member {
+  margin-bottom: 60px !important;
+}
+div.ct-media-container > img {
+  object-position: top center;
+}
+div[data-column="widget-area-1"] {
+    display: flex !important; 
+    flex-direction: row !important;
+    justify-content: space-between !important;  
+    align-items: center !important; 
+}
+div.dropcap-element {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+div.dropcap-element > div.span3 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+div.dropcap-element > div.span3 > span.dropcap {
+  margin: 0px 0px 20px 0px;
+  background: #82ca9c;
+}
+div.dropcap-element > div.span4 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+div.dropcap-element > div.span6 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+div.dropcap-element > div.span4 > span.dropcap {
+  margin: 0px 0px 20px 0px;
+  background: #82ca9c;
+}
+
+/* a */
+a.ct-menu-link > img {
+  max-width: max-content;
+}
+a.btn, a.wp-block-file__button {
+  background: #82CA9C;
+  color: #fff;
+  font: 15px 'Ubuntu',sans-serif;
+  font-weight: bold;
+  padding: 10px 20px 10px 20px;
+   -moz-border-radius : 6px;
+  -webkit-border-radius : 6px;
+  border-radius : 6px;
+}
+a.btn:hover, a.wp-block-file__button:hover {
+   background: #00049E;
+   font-weight: bold;
+}
+a.nexus-link {
+  color:#ffffff !important;
+  box-shadow: none !important;  
+}
+a.nexus-link:hover {
+  color:#ffffff !important;
+  box-shadow: none !important;
+}
+a.ct-menu-link {  
+  font-size: 15px !important;
+}
+a.big-link {
+	font-family: BureauveritasExtBd !important;
+		font-size: 75px !important;
+}
+
+/* ul */
+ul.mini-posts-list  {
+  columns: 2;  
+}
+ul.sub-menu > li > a {
+	font-family: Arial  !important;
+  font-size: 15px  !important;
+}
+
+/* li */
+li.mini-post-holder, li.mini-post-holder:first-child {
+  border: none;  
+  padding: 0px 15px 0px 15px;
+}
+li.mini-post-holder {
+  margin-bottom: 60px;
+}
+
+.mini-posts-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* PLUGIN: The Post Grid */
+
+/* Hides heading section (weird blue dot) */
+.tpg-widget-heading-wrapper {
+	display: none !important;
+}
+
+/* Old Cherry-plugin CSS */
+
+.dropcap {
+  position: relative;
+  display: block;
+  float: left;
+  overflow: hidden;
+  margin: 0 20px 20px 0;
+  width: 50px;
+  height: 50px;
+  background: #3A87AD;
+  color: #ffffff;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 36px;
+  line-height: 50px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+}
+
+.clear {
+  clear: both;
+  display: block;
+  overflow: hidden;
+  visibility: hidden;
+  width: 0;
+  height: 0;
+}
+
+.sm_hr {
+  overflow: hidden;
+  margin-top: 10px;
+  height: 1px;
+  background: #dddddd;
+  font-size: 0;
+  line-height: 0;
+}
+
+/* SHORTCODES */
+
+/* SHORTCODE [spacer] */
+
+.spacer {
+  overflow: hidden;
+  height: 30px;
+  font-size: 0;
+  line-height: 0;
+}
+
+/* SHORTCODE [check_list][/check_list] */
+
+.list.check-list > ul li::before {
+  content: "\f00c";
+}
+
+.list.styled > ul {
+  margin: 0 0 1em 0;
+}
+
+.list.styled > ul li {
+  position: relative;
+  margin: 0 0 .5em 0;
+  padding: 0;
+  border: none;
+  background: none;
+  list-style-type: none;
+}
+
+.list li::before {
+  display: inline-block;
+  margin-right: 5px;
+  width: 14px;
+  height: 14px;
+  content: attr(data-icon);
+  font-family: 'FontAwesome';
+  line-height: 14px;
+  speak: none;
+}
+
+/* SHORTCODE [row][/row] */
+
+div.row {
+  display: block;
+  margin-left: 10px;
+  vertical-align: top;
+  font-size: 15px;
+}
+
+/* SHORTCODE [extra_wrap][/extra_wrap] */
+.extra-wrap {
+  overflow: hidden;
+}
+
+/* SHORTCODE [span3] and associates: span4, span5, span6, span8, span9 */
+
+div.row-array > div.span3 {
+	padding-top: 0px;
+	padding-bottom: 0px;
+}
+div.row-array > div.span3 > p {
+	margin-bottom: 5px;
+}
+div.span9 {
+  display: inline-block;
+  width: 74%;  
+  vertical-align:top;
+  padding: 20px;
+}
+div.span8 {
+  display: inline-block;
+  width: 65%;  
+  vertical-align:top;
+}
+div.span6 {
+  display: inline-block;
+  width: 49%;
+  vertical-align:top;
+  padding: 20px;
+}
+div.span5 {
+  display: inline-block;
+  width: 40%;
+  vertical-align:top;
+  padding: 20px;
+}
+div.span4 {
+  display: inline-block;
+  width: 33%;
+  vertical-align:top;
+  padding: 20px;
+}
+div.span3 {
+  display: inline-block;
+  width: 24%;
+  vertical-align:top;
+  padding: 20px;
+}
