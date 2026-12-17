@@ -19,76 +19,30 @@ function add_custom_fonts() {
 }
 add_action( 'wp_enqueue_scripts', 'add_custom_fonts' );
 
-function my_expand_shortcodes_early( $content ) {
-    global $shortcode_tags;
+//------------------------------------------------------
+// Remove Empty Paragraphs
+//
+// This filter fix a bug by removing empty paragraph around shortcodes when they expand.
+//
+// Source: https://github.com/CherryFramework/cherry-plugin/blob/master/includes/plugin-functions.php
+//------------------------------------------------------
 
-    // Only touch pages that actually use your own shortcodes.
-    $tags = array( 'row', 'button', 'spacer', 'check_list', 'extra_wrap' ); // your real list
-    $has_ours = false;
-    foreach ( $tags as $tag ) {
-        if ( has_shortcode( $content, $tag ) ) {
-            $has_ours = true;
-            break;
-        }
-    }
-    if ( ! $has_ours ) {
-        return $content;   // page untouched, stock pipeline
-    }
-
-    $backup = $shortcode_tags;
-
-    try {
-        // Everything except Smart Slider expands now, before wpautop (10).
-        $temp = array();
-        foreach ( $shortcode_tags as $tag => $callback ) {
-            if ( 0 !== strpos( $tag, 'smartslider' ) ) {
-                $temp[ $tag ] = $callback;
-            }
-        }
-
-        $shortcode_tags = $temp;
-        $content        = do_shortcode( $content );
-    } finally {
-        $shortcode_tags = $backup;   // always restore, even on a fatal
-    }
-
-    return $content;
+add_filter('the_content', 'shortcode_empty_paragraph_fix');
+function shortcode_empty_paragraph_fix($content) {
+	$array = array(
+		'<p>['    => '[',
+		']</p>'   => ']',
+		']<br />' => ']'
+	);
+	$content = strtr($content, $array);
+	return $content;
 }
-add_filter( 'the_content', 'my_expand_shortcodes_early', 9 );
-
-/*
-function my_expand_shortcodes_early( $content ) {
-    global $shortcode_tags;
-
-    // Nothing to do without a slider: leave the normal pipeline alone.
-    if ( false === strpos( $content, '[smartslider' ) ) {
-        return $content;
-    }
-
-    $backup = $shortcode_tags;
-
-    // Same set of shortcodes, minus Smart Slider.
-    $temp = array();
-    foreach ( $shortcode_tags as $tag => $callback ) {
-        if ( 0 !== strpos( $tag, 'smartslider' ) ) {
-            $temp[ $tag ] = $callback;
-        }
-    }
-
-    $shortcode_tags = $temp;
-    $content        = do_shortcode( $content );
-    $shortcode_tags = $backup;          // always restore, whatever happened
-
-    return $content;
-}
-add_filter( 'the_content', 'my_expand_shortcodes_early', 9 );
-*/
 
 /**
  * SHORTCODES
- * 
+ *
  * These shortcodes were previously provided by Cherry Plugin v1.2.8.1.
- * 
+ *
  * This plugin had to be removed on december, 2026.
  * It was no longer maintained and had security issues spotted by BV IT.
  * We chose to reimplement the shortcode it provided that we used.
@@ -103,10 +57,10 @@ add_shortcode( 'spacer', 'spacer_shortcode' );
 
 /* [clear] */
 
-function clear_shortcode( $atts ) {
-    return '<div class="clear"></div>';
+function clear_shortcode() {
+	return '<div class="clear"></div><!-- .clear (end) -->';
 }
-add_shortcode( 'clear', 'clear_shortcode' );
+add_shortcode('clear', 'clear_shortcode');
 
 /* [sm_hr] */
 
@@ -123,14 +77,26 @@ function checklist_shortcode( $atts, $content = null ) {
 add_shortcode( 'check_list', 'checklist_shortcode' );
 
 /* [row][/row] */
-function row_shortcode( $atts, $content = null ) {
-    return '<div class="row">' . do_shortcode( $content ) . '</div>';
+
+function row_shortcode( $atts, $content = null, $shortcodename = '' ) {
+	extract(shortcode_atts(array(
+		'custom_class'  => ''
+	), $atts));
+	// add divs to the content
+	$output = '<div class="row '.$custom_class.'">';
+	$output .= do_shortcode($content);
+	$output .= '</div><!-- .row (end) -->';
+
+	// $output = apply_filters( 'cherry_plugin_shortcode_output', $output, $atts, $shortcodename );
+
+	return $output;
 }
-add_shortcode( 'row', 'row_shortcode' );
+add_shortcode('row', 'row_shortcode');
 
 /* [dropcap][/dropcap] */
+
 function dropcap_shortcode( $atts, $content = null ) {
-    return '<div class="dropcap">' . do_shortcode( $content ) . '</div>';
+    return '<span class="dropcap">' . do_shortcode( $content ) . '</span>';
 }
 add_shortcode( 'dropcap', 'dropcap_shortcode' );
 
@@ -141,7 +107,12 @@ function extrawrap_shortcode( $atts, $content = null ) {
 }
 add_shortcode( 'extra_wrap', 'extrawrap_shortcode' );
 
-/* [span3][/span3] and associates: span4, span5, span6, span8, span9 */
+/* [span2][/span2] and associates: span2 to span10 + span12 */
+
+function span2_shortcode( $atts, $content = null ) {
+    return '<div class="span2">' . do_shortcode( $content ) . '</div>';
+}
+add_shortcode( 'span2', 'span2_shortcode' );
 
 function span3_shortcode( $atts, $content = null ) {
     return '<div class="span3">' . do_shortcode( $content ) . '</div>';
@@ -173,6 +144,11 @@ function span9_shortcode( $atts, $content = null ) {
 }
 add_shortcode( 'span9', 'span9_shortcode' );
 
+function span10_shortcode( $atts, $content = null ) {
+    return '<div class="span10">' . do_shortcode( $content ) . '</div>';
+}
+add_shortcode( 'span10', 'span10_shortcode' );
+
 function span12_shortcode( $atts, $content = null ) {
     return '<div class="span12">' . do_shortcode( $content ) . '</div>';
 }
@@ -181,44 +157,47 @@ add_shortcode( 'span12', 'span12_shortcode' );
 /* [button][/button] */
 
 function button_shortcode( $atts ) {
-    $atts = shortcode_atts( array(
-        'text'    => '',
-        'link'    => '#',
-        'style'   => 'default',
-        'size'    => '',
-        'target'  => '',
-        'display' => '',
-        'icon'    => 'no',
-    ), $atts, 'button' );
+    extract(shortcode_atts(
+        array(
+            'link'    => 'https://www.google.com',
+            'text'    => 'Read more',
+            'size'    => 'normal',
+            'style'   => '',
+            'target'  => '_self',
+            'display' => '',
+            'class'   => '',
+            'icon'    => 'no'
+        ), $atts));
 
-    $classes = array( 'btn', 'btn-' . $atts['style'] );
-
-    if ( $atts['size'] ) {
-        $classes[] = 'btn-' . $atts['size'];
-    }
-    if ( $atts['display'] ) {
-        $classes[] = 'btn-' . $atts['display'];
-    }
-
-    // Icon support: [button icon="fa-star"] adds a Font Awesome icon before the text
-    $icon_html = '';
+    $output =  '<a href="'.$link.'" title="'.$text.'" class="btn btn-'.$style.' btn-'.$size.' btn-'.$display.' '.$class.'" target="'.$target.'">';
     if ( $atts['icon'] && $atts['icon'] !== 'no' ) {
-        $icon_html = '<i class="fa fa-' . sanitize_title( $atts['icon'] ) . '" aria-hidden="true"></i> ';
+        $output .= '<i class="fa fa-' . sanitize_title( $atts['icon'] ) . '" aria-hidden="true"></i> ';
     }
+    $output .= $text;
+    $output .= '</a><!-- .btn -->';
 
-    $target_attr = '';
-    if ( $atts['target'] ) {
-        $target_attr = ' target="' . esc_attr( $atts['target'] ) . '"';
-    }
+    /*output = apply_filters( 'cherry_plugin_shortcode_output', $output, $atts, $shortcodename );*/
 
-    return sprintf(
-        '<a href="%1$s" title="%2$s" class="%3$s"%4$s>%5$s%6$s</a>',
-        esc_url( $atts['link'] ),
-        esc_attr( $atts['text'] ),
-        esc_attr( implode( ' ', $classes ) ),
-        $target_attr,
-        $icon_html,
-        $atts['text']
-    );
+    return $output;
 }
 add_shortcode( 'button', 'button_shortcode' );
+
+// [map][/map]
+function map_shortcode( $atts, $content = null, $shortcodename = '' ) {
+    extract(shortcode_atts(
+        array(
+            'src'    => '',
+            'width'  => '',
+            'height' => ''
+    ), $atts));
+
+    $output =  '<div class="google-map">';
+        $output .= '<iframe src="'.$src.'" frameborder="0" width="'.$width.'" height="'.$height.'" marginwidth="0" marginheight="0" scrolling="no">';
+        $output .= '</iframe>';
+    $output .= '</div>';
+
+    // $output = apply_filters( 'cherry_plugin_shortcode_output', $output, $atts, $shortcodename );
+
+    return $output;
+}
+add_shortcode('map', 'map_shortcode');
